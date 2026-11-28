@@ -235,13 +235,26 @@ export default function MacroMealMachine({ date, goals, consumed }: Props) {
               >
                 Find recipes ↗
               </a>
+              <p className="mt-2 text-[11px] text-stone-500 leading-snug">
+                Numbers on this card are rough. After you cook, log the real recipe via{" "}
+                <strong className="font-medium text-stone-700">Add food → Calculate Macros</strong> on that meal.
+              </p>
             </li>
           ))}
         </ul>
       )}
 
-      <p className="mt-3 text-[11px] text-stone-500">
-        Estimates only — not medical or dietitian advice. Log what you actually eat in this journal.
+      <div className="mt-4 rounded-lg border border-stone-200 bg-white px-3 py-2.5 text-xs text-stone-600 leading-relaxed">
+        <p className="font-semibold text-stone-800">Log what you actually ate</p>
+        <p className="mt-1">
+          On a meal below: <strong className="font-medium text-stone-700">Add food</strong> →{" "}
+          <strong className="font-medium text-stone-700">Calculate Macros</strong>. Paste a recipe link, the ingredient
+          list, or a quick description — then add to the meal.
+        </p>
+      </div>
+
+      <p className="mt-2 text-[11px] text-stone-500">
+        Idea macros are estimates only — not medical or dietitian advice.
       </p>
       </div>
     </details>

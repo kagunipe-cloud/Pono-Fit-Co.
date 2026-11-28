@@ -1919,7 +1919,10 @@ export default function MemberMacrosDayPage() {
               )}
               <div>
                 <label className="block text-sm font-medium text-stone-600 mb-1">Or Calculate Macros</label>
-                <p className="text-xs text-stone-400 mb-1">Type anything — food, brand, or meal. Include amounts if you want (e.g. 2 bars, 1 cup rice).</p>
+                <p className="text-xs text-stone-400 mb-1">
+                  Food, brand, recipe link, or pasted ingredients — include amounts or &quot;serves 4&quot; when you have them.
+                  Best results with ingredient lines; links are a hint for the calculator.
+                </p>
                 <div className="relative flex gap-2">
                   <div className="flex-1 min-w-0 relative">
                     <input
@@ -1940,7 +1943,7 @@ export default function MemberMacrosDayPage() {
                         }
                         if (e.key === "Escape") setAiSuggestions([]);
                       }}
-                      placeholder="e.g. musashi high protein bar, 2 cups rice, 1 banana"
+                      placeholder="Recipe URL, ingredients, or e.g. 2 cups rice, 1 banana"
                       className="w-full px-3 py-2 rounded-lg border border-stone-200 bg-white text-sm"
                     />
                     {aiSuggestionsLoading && aiSuggestions.length === 0 && aiFood.trim().length >= 2 && (
