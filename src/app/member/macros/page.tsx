@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import ClientNavLink from "@/components/ClientNavLink";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { formatDateForDisplay, formatInAppTz, formatWeekdayShortInAppTz, todayInAppTz, weekStartInAppTz, addDaysToDateStr } from "@/lib/app-timezone";
@@ -202,12 +203,12 @@ export default function MemberMacrosPage() {
       <div className="mb-6 p-4 rounded-xl border border-brand-200 bg-brand-50">
         <p className="text-stone-700 text-sm font-medium mb-2">Need help setting or hitting a goal?</p>
         <p className="text-stone-600 text-sm mb-3">Book a session with our Exercise Physiologist to get personalized macro and nutrition guidance.</p>
-        <Link
+        <ClientNavLink
           href="/member/book-pt"
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700"
         >
           Book a session →
-        </Link>
+        </ClientNavLink>
       </div>
 
       {/* Weight chart — data from daily weigh-ins in journal */}
@@ -640,7 +641,9 @@ export default function MemberMacrosPage() {
       )}
 
       <p className="mt-8">
-        <Link href="/member" className="text-brand-600 hover:underline text-sm">← Back to member home</Link>
+        <ClientNavLink href="/member" className="text-brand-600 hover:underline text-sm">
+          ← Back to member home
+        </ClientNavLink>
       </p>
     </div>
   );

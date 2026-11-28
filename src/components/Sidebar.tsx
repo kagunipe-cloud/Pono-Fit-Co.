@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import Link from "next/link";
+import ClientNavLink from "./ClientNavLink";
 import { usePathname, useRouter } from "next/navigation";
 import { BRAND } from "@/lib/branding";
 import {
@@ -164,14 +164,14 @@ function NavList({
   const link = (href: string, label: string | React.ReactNode, active?: boolean) => {
     const isActive = active ?? (pathname === href || (href !== "/" && pathname?.startsWith(href + "/")));
     return (
-      <Link
+      <ClientNavLink
         href={href}
         className={`block px-3 py-2 rounded-lg text-sm font-medium text-white ${
           isActive ? "bg-brand-gray-100 text-brand-500" : "hover:bg-brand-gray-100 hover:text-brand-500"
         }`}
       >
         {label}
-      </Link>
+      </ClientNavLink>
     );
   };
 
@@ -201,18 +201,18 @@ function NavList({
         <li>{link("/member", "Home", pathname === "/member")}</li>
         {needsWaiver && (
           <li>
-            <Link
+            <ClientNavLink
               href={`/sign-waiver-required${waiverRedirect}`}
               className="block px-3 py-2 rounded-lg text-sm font-bold bg-amber-300 text-amber-950 hover:bg-amber-200 shadow-sm border border-amber-400/50"
             >
               Sign waiver
-            </Link>
+            </ClientNavLink>
           </li>
         )}
         <li>{link("/member/profile", "Profile", pathname === "/member/profile")}</li>
         <li>{link("/member/membership", "My Membership")}</li>
         <li>
-          <Link
+          <ClientNavLink
             href="/schedule"
             className={`block px-3 py-2 rounded-lg text-sm font-medium text-white ${
               pathname === "/schedule" || pathname?.startsWith("/schedule/")
@@ -222,7 +222,7 @@ function NavList({
           >
             <span className="block">Schedule</span>
             <span className="block text-xs font-normal text-white/80 mt-0.5">Book Classes & PT</span>
-          </Link>
+          </ClientNavLink>
         </li>
         <li ref={bookingsRef} className="relative">
           <button
@@ -253,22 +253,22 @@ function NavList({
                 style={{ top: bookingsPosition.top, left: bookingsPosition.left, marginLeft: 4 }}
                 role="menu"
               >
-                <Link
+                <ClientNavLink
                   href="/member/class-bookings"
                   className="block px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-stone-900"
                   role="menuitem"
                   onClick={() => setBookingsOpen(false)}
                 >
                   Class Bookings
-                </Link>
-                <Link
+                </ClientNavLink>
+                <ClientNavLink
                   href="/member/pt-bookings"
                   className="block px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-stone-900"
                   role="menuitem"
                   onClick={() => setBookingsOpen(false)}
                 >
                   PT Bookings
-                </Link>
+                </ClientNavLink>
               </div>,
               document.body
             )}
@@ -305,31 +305,31 @@ function NavList({
                 style={{ top: programsPosition.top, left: programsPosition.left, marginLeft: 4 }}
                 role="menu"
               >
-                <Link
+                <ClientNavLink
                   href="/member/programs?view=mine"
                   className="block px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-stone-900"
                   role="menuitem"
                   onClick={() => setProgramsOpen(false)}
                 >
                   My Programs
-                </Link>
-                <Link
+                </ClientNavLink>
+                <ClientNavLink
                   href="/member/programs?view=shop"
                   className="block px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-stone-900"
                   role="menuitem"
                   onClick={() => setProgramsOpen(false)}
                 >
                   Programs for Purchase
-                </Link>
+                </ClientNavLink>
                 {(isTrainer || isAdmin) && (
-                  <Link
+                  <ClientNavLink
                     href="/trainer/programs"
                     className="block px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-stone-900 border-t border-stone-100"
                     role="menuitem"
                     onClick={() => setProgramsOpen(false)}
                   >
                     My Created Programs
-                  </Link>
+                  </ClientNavLink>
                 )}
               </div>,
               document.body
@@ -349,9 +349,9 @@ function NavList({
         <li>{link("/member/cart", "Cart")}</li>
         {!isMember && (
           <li className="pt-2 mt-2 border-t border-white/20">
-            <Link href="/login" className="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-brand-gray-100 hover:text-brand-500">
+            <ClientNavLink href="/login" className="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-brand-gray-100 hover:text-brand-500">
               Log in
-            </Link>
+            </ClientNavLink>
           </li>
         )}
         {isMember && (
@@ -374,9 +374,9 @@ function NavList({
       <li>{link("/", "Home", pathname === "/")}</li>
       {!isMember && (
         <li>
-          <Link href="/login" className="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-brand-gray-100 hover:text-brand-500">
+          <ClientNavLink href="/login" className="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-brand-gray-100 hover:text-brand-500">
             Login
-          </Link>
+          </ClientNavLink>
         </li>
       )}
       {isTrainer && (
@@ -436,7 +436,7 @@ function NavList({
                     role="menu"
                   >
                     {bookingsSubs.map(({ slug, title }) => (
-                      <Link
+                      <ClientNavLink
                         key={slug}
                         href={`/${slug}`}
                         className={`block px-3 py-2 text-sm font-medium ${
@@ -446,10 +446,10 @@ function NavList({
                         onClick={() => setBookingsOpen(false)}
                       >
                         {title}
-                      </Link>
+                      </ClientNavLink>
                     ))}
                     {BOOKINGS_EXTRA_LINKS.map(({ href, title }) => (
-                      <Link
+                      <ClientNavLink
                         key={href}
                         href={href}
                         className={`block px-3 py-2 text-sm font-medium ${
@@ -461,7 +461,7 @@ function NavList({
                         onClick={() => setBookingsOpen(false)}
                       >
                         {title}
-                      </Link>
+                      </ClientNavLink>
                     ))}
                   </div>,
                   document.body
@@ -508,7 +508,7 @@ function NavList({
                       { href: "/class-packs", label: "Class Packs" },
                       { href: "/rec-leagues", label: "Rec Leagues" },
                     ].map(({ href, label }) => (
-                      <Link
+                      <ClientNavLink
                         key={href}
                         href={href}
                         className={`block px-3 py-2 text-sm font-medium ${
@@ -520,7 +520,7 @@ function NavList({
                         onClick={() => setServicesOpen(false)}
                       >
                         {label}
-                      </Link>
+                      </ClientNavLink>
                     ))}
                   </div>,
                   document.body
@@ -565,7 +565,7 @@ function NavList({
               }}
               role="menu"
             >
-              <Link
+              <ClientNavLink
                 href="/reports"
                 className={`block px-3 py-2 text-sm font-medium ${
                   pathname === "/reports" ? "bg-brand-gray-100 text-brand-500" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
@@ -574,10 +574,10 @@ function NavList({
                 onClick={() => setReportsOpen(false)}
               >
                 All Reports
-              </Link>
+              </ClientNavLink>
               <div className="my-1 border-t border-stone-200" role="separator" />
               {reportSubs.map(({ slug, title }) => (
-                <Link
+                <ClientNavLink
                   key={slug}
                   href={`/${slug}`}
                 className={`block px-3 py-2 text-sm font-medium ${
@@ -587,10 +587,10 @@ function NavList({
                   onClick={() => setReportsOpen(false)}
                 >
                   {title}
-                </Link>
+                </ClientNavLink>
               ))}
               {REPORT_EXTRA_LINKS.map(({ href, title }) => (
-                <Link
+                <ClientNavLink
                   key={href}
                   href={href}
                   className={`block px-3 py-2 text-sm font-medium ${
@@ -602,9 +602,9 @@ function NavList({
                   onClick={() => setReportsOpen(false)}
                 >
                   {title}
-                </Link>
+                </ClientNavLink>
               ))}
-              <Link
+              <ClientNavLink
                 href="/admin/usage"
                 className={`block px-3 py-2 text-sm font-medium ${
                   pathname === "/admin/usage" || pathname?.startsWith("/admin/usage/") ? "bg-brand-gray-100 text-brand-500" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
@@ -613,7 +613,7 @@ function NavList({
                 onClick={() => setReportsOpen(false)}
               >
                 Check-Ins
-              </Link>
+              </ClientNavLink>
             </div>,
             document.body
           )}
@@ -707,10 +707,10 @@ export default function Sidebar() {
   return (
     <>
       {/* Mobile: fixed header with hamburger */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-40 h-14 bg-white border-b border-stone-200 flex items-center justify-between px-4 safe-area-inset">
-        <Link href={logoHref} className="flex items-center shrink-0" aria-label={BRAND.name} onClick={() => setMobileMenuOpen(false)}>
+      <div className="md:hidden fixed top-0 left-0 right-0 z-[70] h-14 bg-white border-b border-stone-200 flex items-center justify-between px-4 safe-area-inset">
+        <ClientNavLink href={logoHref} className="flex items-center shrink-0" aria-label={BRAND.name} onClick={() => setMobileMenuOpen(false)}>
           <Image src="/Lei_Logos.png" alt="" width={160} height={40} className="h-8 w-auto" priority />
-        </Link>
+        </ClientNavLink>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -735,11 +735,11 @@ export default function Sidebar() {
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden
           />
-          <div className="md:hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-brand-gray shadow-xl flex flex-col overflow-hidden border-r border-white/20">
+          <div className="md:hidden fixed inset-y-0 left-0 z-[70] w-72 max-w-[85vw] bg-brand-gray shadow-xl flex flex-col overflow-hidden border-r border-white/20">
             <div className="p-4 border-b border-white/20 shrink-0">
-              <Link href={logoHref} className="block rounded-lg overflow-hidden" onClick={() => setMobileMenuOpen(false)}>
+              <ClientNavLink href={logoHref} className="block rounded-lg overflow-hidden" onClick={() => setMobileMenuOpen(false)}>
                 <Image src="/Lei_Logos.png" alt={BRAND.name} width={240} height={64} className="w-full h-auto block" priority />
-              </Link>
+              </ClientNavLink>
               {isMember && member && (
                 <p className="text-xs text-white mt-1 truncate" title={member.email ?? undefined}>{member.name}</p>
               )}
@@ -748,24 +748,24 @@ export default function Sidebar() {
               <NavList {...navProps} />
             </nav>
             <div className="p-3 border-t border-white/20 shrink-0">
-              <Link href="/privacy" className="text-xs text-white/80 hover:text-white" onClick={() => setMobileMenuOpen(false)}>
+              <ClientNavLink href="/privacy" className="text-xs text-white/80 hover:text-white" onClick={() => setMobileMenuOpen(false)}>
                 Privacy
-              </Link>
+              </ClientNavLink>
               <span className="text-white/60 mx-1">·</span>
-              <Link href="/terms" className="text-xs text-white/80 hover:text-white" onClick={() => setMobileMenuOpen(false)}>
+              <ClientNavLink href="/terms" className="text-xs text-white/80 hover:text-white" onClick={() => setMobileMenuOpen(false)}>
                 Terms
-              </Link>
+              </ClientNavLink>
             </div>
           </div>
         </>
       )}
 
       {/* Desktop: sidebar */}
-      <aside className="hidden md:flex w-56 shrink-0 border-r border-white/20 bg-brand-gray flex-col">
+      <aside className="hidden md:flex relative z-[60] w-56 shrink-0 border-r border-white/20 bg-brand-gray flex-col">
       <div className="p-4 border-b border-white/20">
-        <Link href={logoHref} className="block rounded-lg overflow-hidden" aria-label={BRAND.name}>
+        <ClientNavLink href={logoHref} className="block rounded-lg overflow-hidden" aria-label={BRAND.name}>
           <Image src="/Lei_Logos.png" alt={BRAND.name} width={240} height={64} className="w-full h-auto block" priority />
-        </Link>
+        </ClientNavLink>
         {isMember && member && (
           <p className="text-xs text-white mt-1 truncate" title={member.email ?? undefined}>{member.name}</p>
         )}
@@ -774,13 +774,13 @@ export default function Sidebar() {
         <NavList {...navProps} />
       </nav>
       <div className="p-3 border-t border-white/20 shrink-0">
-        <Link href="/privacy" className="text-xs text-white/80 hover:text-white">
+        <ClientNavLink href="/privacy" className="text-xs text-white/80 hover:text-white">
           Privacy
-        </Link>
+        </ClientNavLink>
         <span className="text-white/60 mx-1">·</span>
-        <Link href="/terms" className="text-xs text-white/80 hover:text-white">
+        <ClientNavLink href="/terms" className="text-xs text-white/80 hover:text-white">
           Terms
-        </Link>
+        </ClientNavLink>
       </div>
     </aside>
     </>

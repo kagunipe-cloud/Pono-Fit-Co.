@@ -2,11 +2,12 @@
 
 import { useEffect, useState, useCallback, useRef, lazy, Suspense } from "react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import { formatDateForDisplay, todayInAppTz } from "@/lib/app-timezone";
 import { useAppTimezone } from "@/lib/settings-context";
 import { getUnitType, MEASUREMENT_OPTIONS, getServingMeasurementOptions, formatPortionLabel, formatServingForDisplay, unitToGrams, entryEditUnits, formatEditQuantityInput, getEditStepForMeasurement } from "@/lib/food-units";
 import { validateMacros } from "@/lib/food-quality";
+import { pushWithHardFallback } from "@/components/ClientNavLink";
 import MacroMealMachine from "@/components/member/MacroMealMachine";
 
 const CameraBarcodeScanner = lazy(() => import("@/components/CameraBarcodeScanner"));
@@ -390,6 +391,7 @@ export default function MemberMacrosDayPage() {
   const [addingFavoriteToMeal, setAddingFavoriteToMeal] = useState<{ favId: number; mealId: number } | null>(null);
   const barcodeInputRef = useRef<HTMLInputElement>(null);
   const addingAiEntryRef = useRef(false);
+  const createDayAttemptRef = useRef(false);
 
   const fetchDay = useCallback(() => {
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
@@ -401,15 +403,21 @@ export default function MemberMacrosDayPage() {
         return res.ok ? res.json() : null;
       })
       .then((data) => {
-        if (data) setDay(data);
-        else {
+        if (data) {
+          createDayAttemptRef.current = false;
+          setDay(data);
+        } else if (!createDayAttemptRef.current) {
+          createDayAttemptRef.current = true;
           fetch(`/api/member/journal/days`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ date }),
           }).then((r) => {
             if (r.ok) fetchDay();
+            else setDay(null);
           });
+        } else {
+          setDay(null);
         }
       })
       .catch(() => setDay(null))
@@ -417,8 +425,21 @@ export default function MemberMacrosDayPage() {
   }, [date, router]);
 
   useEffect(() => {
+    createDayAttemptRef.current = false;
+  }, [date]);
+
+  useEffect(() => {
     fetchDay();
   }, [fetchDay]);
+
+  const pathname = usePathname();
+  useEffect(() => {
+    setAddFoodMealId(null);
+    setBarcodeResultPending(null);
+    setShowCameraScanner(false);
+    setSaveFavFromEntry(null);
+    setSaveFavFromMealId(null);
+  }, [pathname]);
 
   useEffect(() => {
     fetch("/api/member/macro-goals")
@@ -1054,7 +1075,7 @@ export default function MemberMacrosDayPage() {
     setDeletingDay(true);
     try {
       const res = await fetch(`/api/member/journal/days/${date}`, { method: "DELETE" });
-      if (res.ok) router.push("/member/macros");
+      if (res.ok) pushWithHardFallback(router, "/member/macros");
     } finally {
       setDeletingDay(false);
     }
@@ -1674,7 +1695,10 @@ export default function MemberMacrosDayPage() {
 
       {/* Add Food modal */}
       {addFoodMealId != null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => { setAddFoodMealId(null); setBarcodeResultPending(null); }}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 md:left-56"
+          onClick={() => { setAddFoodMealId(null); setBarcodeResultPending(null); }}
+        >
           <div className="bg-white rounded-xl shadow-lg max-w-md w-full max-h-[85vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="p-4 border-b border-stone-200 flex justify-between items-center">
               <h2 className="font-semibold text-stone-800">Add Food / Drink</h2>
@@ -2076,7 +2100,10 @@ export default function MemberMacrosDayPage() {
 
       {/* Save to Favorites modal */}
       {(saveFavFromEntry != null || saveFavFromMealId != null) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => { setSaveFavFromEntry(null); setSaveFavFromMealId(null); }}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 md:left-56"
+          onClick={() => { setSaveFavFromEntry(null); setSaveFavFromMealId(null); }}
+        >
           <div className="bg-white rounded-xl shadow-lg max-w-sm w-full p-4" onClick={(e) => e.stopPropagation()}>
             <h2 className="font-semibold text-stone-800 mb-2">Save to My Favorites</h2>
             <input

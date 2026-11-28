@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const DEFAULT_TZ = "Pacific/Honolulu";
 const DEFAULT_OPEN_MIN = 6;
@@ -30,11 +30,12 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       .catch(() => {});
   }, []);
 
-  return (
-    <SettingsContext.Provider value={{ timezone, openHourMin, openHourMax }}>
-      {children}
-    </SettingsContext.Provider>
+  const value = useMemo(
+    () => ({ timezone, openHourMin, openHourMax }),
+    [timezone, openHourMin, openHourMax]
   );
+
+  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
 }
 
 export function useAppTimezone(): string {

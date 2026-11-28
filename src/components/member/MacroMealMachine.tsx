@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import ClientNavLink from "@/components/ClientNavLink";
 import {
   MEAL_FRACTION_OPTIONS,
   computeMealPrefill,
@@ -30,11 +30,15 @@ function toConsumed(c: Props["consumed"]): MacroTotals {
 }
 
 export default function MacroMealMachine({ date, goals, consumed }: Props) {
-  const daily = macroGramGoalsFromGoals(
-    goals.calories_goal,
-    goals.protein_pct,
-    goals.fat_pct,
-    goals.carbs_pct
+  const daily = useMemo(
+    () =>
+      macroGramGoalsFromGoals(
+        goals.calories_goal,
+        goals.protein_pct,
+        goals.fat_pct,
+        goals.carbs_pct
+      ),
+    [goals.calories_goal, goals.protein_pct, goals.fat_pct, goals.carbs_pct]
   );
 
   const [fraction, setFraction] = useState(0.25);
@@ -44,7 +48,11 @@ export default function MacroMealMachine({ date, goals, consumed }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const consumedT = toConsumed(consumed);
+  const consumedT = useMemo(
+    () => toConsumed(consumed),
+    [consumed.cal, consumed.p, consumed.f, consumed.c]
+  );
+
   const remaining = useMemo(
     () => (daily ? macroRemaining(daily, consumedT) : null),
     [daily, consumedT]
@@ -55,9 +63,20 @@ export default function MacroMealMachine({ date, goals, consumed }: Props) {
     return computeMealPrefill(daily, consumedT, fraction);
   }, [daily, consumedT, fraction]);
 
+  /** Drop manual slider overrides when inputs change — avoid syncing [prefill] into state (new object every render → loop). */
   useEffect(() => {
-    if (prefill) setMealTargets(prefill);
-  }, [prefill]);
+    setMealTargets(null);
+  }, [
+    fraction,
+    consumed.cal,
+    consumed.p,
+    consumed.f,
+    consumed.c,
+    goals.calories_goal,
+    goals.protein_pct,
+    goals.fat_pct,
+    goals.carbs_pct,
+  ]);
 
   if (!daily || !remaining) {
     return (
@@ -73,9 +92,9 @@ export default function MacroMealMachine({ date, goals, consumed }: Props) {
         </summary>
         <p className="px-4 pb-4 text-sm text-stone-600 border-t border-stone-200 pt-3">
           Set daily calorie + macro % goals on{" "}
-          <Link href="/member/macros" className="font-medium text-brand-700 hover:underline">
+          <ClientNavLink href="/member/macros" className="font-medium text-brand-700 hover:underline">
             My Macros
-          </Link>{" "}
+          </ClientNavLink>{" "}
           to use this.
         </p>
       </details>

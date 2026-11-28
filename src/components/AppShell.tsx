@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Link from "next/link";
+import ClientNavLink from "./ClientNavLink";
 import Sidebar from "./Sidebar";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -26,9 +26,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <main className="flex min-h-0 flex-1 flex-col overflow-auto bg-gradient-to-r from-white to-brand-200 p-4 pt-14 md:p-6 md:pt-6">
         <div className="min-h-0 flex-1">{children}</div>
         <footer className="mt-12 pt-6 border-t border-stone-200 text-sm text-stone-500 text-center">
-          <Link href="/privacy" className="text-brand-600 hover:underline">Privacy Policy</Link>
+          <ClientNavLink href="/privacy" className="text-brand-600 hover:underline">
+            Privacy Policy
+          </ClientNavLink>
           {" · "}
-          <Link href="/terms" className="text-brand-600 hover:underline">Terms of Service</Link>
+          <ClientNavLink href="/terms" className="text-brand-600 hover:underline">
+            Terms of Service
+          </ClientNavLink>
           <p className="mt-2">© 2026 PBJB LLC. All rights reserved.</p>
         </footer>
       </main>
