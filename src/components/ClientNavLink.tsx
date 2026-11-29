@@ -2,7 +2,7 @@
 
 import Link, { type LinkProps } from "next/link";
 import { useRouter } from "next/navigation";
-import type { MouseEvent, ReactNode } from "react";
+import type { ComponentPropsWithoutRef, MouseEvent, ReactNode } from "react";
 
 /** If App Router soft nav does not update the URL (seen on heavy /member/macros routes), hard-navigate. */
 const NAV_FALLBACK_MS = 450;
@@ -21,13 +21,13 @@ function hrefToAssignUrl(href: LinkProps["href"]): string | null {
   return null;
 }
 
-type Props = LinkProps & { children: ReactNode; className?: string };
+type Props = ComponentPropsWithoutRef<typeof Link> & { prefetch?: boolean };
 
 export function pushWithHardFallback(router: ReturnType<typeof useRouter>, href: LinkProps["href"]) {
   const assignUrl = hrefToAssignUrl(href);
   if (!assignUrl) return;
   const start = window.location.pathname + window.location.search;
-  router.push(href);
+  router.push(assignUrl);
   window.setTimeout(() => {
     const now = window.location.pathname + window.location.search;
     if (now === start) window.location.assign(assignUrl);
@@ -47,7 +47,7 @@ export default function ClientNavLink({ href, children, onClick, prefetch = fals
 
     e.preventDefault();
     const start = window.location.pathname + window.location.search;
-    router.push(href);
+    router.push(assignUrl);
     window.setTimeout(() => {
       const now = window.location.pathname + window.location.search;
       if (now === start) window.location.assign(assignUrl);
